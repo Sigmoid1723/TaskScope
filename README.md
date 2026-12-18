@@ -1,5 +1,7 @@
 # TaskScope
 
+<!-- mcp-name: io.github.Sigmoid1723/taskscope -->
+
 [![CI](https://github.com/Sigmoid1723/TaskScope/actions/workflows/ci.yml/badge.svg)](https://github.com/Sigmoid1723/TaskScope/actions/workflows/ci.yml)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)

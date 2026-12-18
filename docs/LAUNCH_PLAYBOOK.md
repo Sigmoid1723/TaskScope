@@ -67,6 +67,7 @@ Verify the wheel metadata and entry point (`taskscope --help`) in a clean tempor
 
 1. **Official MCP Registry (`registry.modelcontextprotocol.io`)**:
    - Confirm `server.json` matches `io.github.Sigmoid1723/taskscope` and PyPI version `0.4.0`.
+   - `README.md` already includes the required PyPI ownership verification marker (`<!-- mcp-name: io.github.Sigmoid1723/taskscope -->`); publish `taskscope` `0.4.0` to PyPI **before** running `mcp-publisher publish`.
    - Validate and publish via `mcp-publisher`:
      ```bash
      mcp-publisher login github
