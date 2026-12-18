@@ -70,8 +70,9 @@ Use `guard_workspace("./workspace", receipt_log="host_receipts.jsonl")` for loca
 ### CLI & MCP (`claude_desktop_config.json` / Cursor / Antigravity)
 
 ```bash
-taskscope init --db app.db --fs-root ./workspace --out manifest.json --mcp-config-out mcp.json
-uvx taskscope mcp-serve --manifest manifest.json --db app.db --fs-root ./workspace
+# Instant zero-install run directly from GitHub
+uvx --from git+https://github.com/Sigmoid1723/TaskScope taskscope init --db app.db --fs-root ./workspace --out manifest.json --mcp-config-out mcp.json
+uvx --from git+https://github.com/Sigmoid1723/TaskScope taskscope mcp-serve --manifest manifest.json --db app.db --fs-root ./workspace
 ```
 
 ## Verification
