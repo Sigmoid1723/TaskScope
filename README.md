@@ -3,6 +3,7 @@
 <!-- mcp-name: io.github.Sigmoid1723/taskscope -->
 
 [![CI](https://github.com/Sigmoid1723/TaskScope/actions/workflows/ci.yml/badge.svg)](https://github.com/Sigmoid1723/TaskScope/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/taskscope)](https://pypi.org/project/taskscope/)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
@@ -70,9 +71,9 @@ Use `guard_workspace("./workspace", receipt_log="host_receipts.jsonl")` for loca
 ### CLI & MCP (`claude_desktop_config.json` / Cursor / Antigravity)
 
 ```bash
-# Instant zero-install run directly from GitHub
-uvx --from git+https://github.com/Sigmoid1723/TaskScope taskscope init --db app.db --fs-root ./workspace --out manifest.json --mcp-config-out mcp.json
-uvx --from git+https://github.com/Sigmoid1723/TaskScope taskscope mcp-serve --manifest manifest.json --db app.db --fs-root ./workspace
+# Run directly from PyPI via uvx (or `pip install taskscope`)
+uvx taskscope init --db app.db --fs-root ./workspace --out manifest.json --mcp-config-out mcp.json
+uvx taskscope mcp-serve --manifest manifest.json --db app.db --fs-root ./workspace
 ```
 
 ## Verification
