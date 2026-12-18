@@ -37,7 +37,11 @@ Verify the wheel metadata and entry point (`taskscope --help`) in a clean tempor
 
 ## 3. PyPI Distribution (`pip install taskscope` & `uvx taskscope`)
 
-1. Configure **PyPI Trusted Publishing** (OIDC) on `pypi.org` (and optionally `test.pypi.org`) pointing to your GitHub repo (`TaskScope`), release workflow, and environment `pypi`.
+1. Configure **PyPI Trusted Publishing** (OIDC) on `pypi.org` (and optionally `test.pypi.org`) matching [publish.yml](../.github/workflows/publish.yml):
+   - **Owner**: `Sigmoid1723`
+   - **Repository**: `TaskScope`
+   - **Workflow name**: `publish.yml`
+   - **Environment**: `pypi` for production (runs automatically on GitHub Release `published` or manual `workflow_dispatch`), or `testpypi` for TestPyPI (runs via manual `workflow_dispatch` with `testpypi: true`).
    - Alternatively, upload locally with `twine`:
      ```bash
      python3 -m pip install --upgrade build twine
@@ -62,7 +66,7 @@ Verify the wheel metadata and entry point (`taskscope --help`) in a clean tempor
 ## 4. MCP Registries (Official Registry, Smithery, Glama)
 
 1. **Official MCP Registry (`registry.modelcontextprotocol.io`)**:
-   - Confirm `server.json` matches your real `io.github.<username>/taskscope` namespace and PyPI version `0.4.0`.
+   - Confirm `server.json` matches `io.github.Sigmoid1723/taskscope` and PyPI version `0.4.0`.
    - Validate and publish via `mcp-publisher`:
      ```bash
      mcp-publisher login github
