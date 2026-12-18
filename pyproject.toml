@@ -27,6 +27,12 @@ dev = ["pytest>=7.4", "pyright>=1.1"]
 [project.scripts]
 taskscope = "taskscope.cli:main"
 
+[project.urls]
+Homepage = "https://github.com/Sigmoid1723/TaskScope"
+Repository = "https://github.com/Sigmoid1723/TaskScope"
+Issues = "https://github.com/Sigmoid1723/TaskScope/issues"
+Changelog = "https://github.com/Sigmoid1723/TaskScope/blob/main/CHANGELOG.md"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

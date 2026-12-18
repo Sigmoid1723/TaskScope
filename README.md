@@ -1,5 +1,10 @@
 # TaskScope
 
+[![CI](https://github.com/Sigmoid1723/TaskScope/actions/workflows/ci.yml/badge.svg)](https://github.com/Sigmoid1723/TaskScope/actions/workflows/ci.yml)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
+![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 **State-Aware Safe Action Layer & Reproducible Benchmark for AI Agents**
 
 TaskScope sits as a deterministic, host-controlled transactional boundary between untrusted AI agent proposals and real mutable state:

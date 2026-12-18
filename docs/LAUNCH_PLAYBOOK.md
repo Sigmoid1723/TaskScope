@@ -23,7 +23,7 @@ Verify the wheel metadata and entry point (`taskscope --help`) in a clean tempor
 ## 2. GitHub Repository & Release
 
 1. Create a public GitHub repository named `TaskScope` under your account.
-2. Replace `your-github-username` in [server.json](../server.json) (`name` and `repository.url`) with your real GitHub username and commit the update.
+2. Confirm [server.json](../server.json) is configured for `Sigmoid1723/TaskScope` (`io.github.Sigmoid1723/taskscope` and `https://github.com/Sigmoid1723/TaskScope`).
 3. Add repository topics: `ai-agents`, `mcp`, `mcp-server`, `sqlite`, `safety`, `transactional`, `zero-dependency`, `benchmark`, `python`.
 4. Push `main` and verify `.github/workflows/ci.yml` passes cleanly on GitHub Actions.
 5. Tag and publish release `v0.4.0`:
