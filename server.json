@@ -1,0 +1,66 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.your-github-username/taskscope",
+  "title": "TaskScope",
+  "description": "Zero-dependency state-aware transactional safety layer for AI agents guarding SQLite, local JSON/YAML/text files, and gated external actions with dry-run deltas, HMAC approval tokens, TOCTOU commits, and drift-checked rollbacks.",
+  "version": "0.4.0",
+  "repository": {
+    "url": "https://github.com/your-github-username/TaskScope",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "taskscope",
+      "version": "0.4.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp-serve",
+          "description": "Start the TaskScope stdio MCP JSON-RPC 2.0 server."
+        },
+        {
+          "type": "named",
+          "name": "--manifest",
+          "description": "Path to host-owned TaskScope manifest.json (generate with `taskscope init`).",
+          "isRequired": true
+        },
+        {
+          "type": "named",
+          "name": "--db",
+          "description": "Optional path to SQLite database guarded by the manifest.",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--fs-root",
+          "description": "Optional confined local workspace directory guarded by the manifest.",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--tools",
+          "description": "Optional custom MCP tool specs JSON (defaults to auto-generated manifest tools).",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--receipt-log",
+          "description": "Optional path to tamper-evident hash-chained JSONL receipt log.",
+          "isRequired": false
+        },
+        {
+          "type": "named",
+          "name": "--mode",
+          "description": "Execution mode: preview_then_token (default) or auto_reversible.",
+          "isRequired": false,
+          "default": "preview_then_token"
+        }
+      ]
+    }
+  ]
+}

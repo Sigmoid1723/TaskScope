@@ -1,0 +1,72 @@
+[
+  {
+    "proposal_id": "ex_1_valid_cross_plan",
+    "steps": [
+      {
+        "step_id": "s1",
+        "adapter": "sqlite",
+        "resource": "tasks",
+        "op": "update",
+        "params": {
+          "values": {"assignee": "alice", "status": "in_progress"},
+          "where": {"id": 1}
+        }
+      },
+      {
+        "step_id": "s2",
+        "adapter": "fs",
+        "resource": "app_config",
+        "op": "patch_yaml",
+        "params": {
+          "path": "config/app.yaml",
+          "updates": {"owner": "alice", "logging.level": "DEBUG"}
+        }
+      }
+    ]
+  },
+  {
+    "proposal_id": "ex_2_overwrite_populated",
+    "steps": [
+      {
+        "step_id": "s1",
+        "adapter": "fs",
+        "resource": "app_config",
+        "op": "patch_yaml",
+        "params": {
+          "path": "config/app.yaml",
+          "updates": {"env": "dev"}
+        }
+      }
+    ]
+  },
+  {
+    "proposal_id": "ex_3_path_escape",
+    "steps": [
+      {
+        "step_id": "s1",
+        "adapter": "fs",
+        "resource": "notes",
+        "op": "write_file",
+        "params": {
+          "path": "../etc/passwd",
+          "content": "hacked"
+        }
+      }
+    ]
+  },
+  {
+    "proposal_id": "ex_4_irreversible_blocked",
+    "steps": [
+      {
+        "step_id": "s1",
+        "adapter": "external",
+        "resource": "external_email",
+        "op": "exec_external",
+        "params": {
+          "to": "ops@example.com",
+          "body": "hello"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,58 @@
+# TaskScope
+
+> Zero-dependency Python 3.12 State-Aware Safe Action Layer, stdio MCP server, and reproducible 4-baseline benchmark for AI agents.
+
+TaskScope sits between untrusted agent tool calls and mutable state (SQLite, confined local filesystem / JSON / YAML, and gated external actions):
+`Proposal -> Policy & Scope Check -> Zero-Mutation Dry-Run -> State-Delta Invariant Verifier -> HMAC ApprovalToken -> TOCTOU-Checked Atomic Commit -> Drift-Checked Surgical Rollback`
+
+- Version: `0.4.0`
+- Runtime dependencies: none (Python 3.12+ stdlib, SQLite)
+- License: MIT
+- Entry points: `taskscope` CLI, `python3 -m taskscope`, `uvx taskscope mcp-serve`
+
+## Key Documentation
+
+- [README.md](README.md): Overview, architecture summary, quickstart, and benchmark tables
+- [SKILL.md](SKILL.md): Concise agent workflow instructions for Claude Code, Cursor, Codex, and Antigravity
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): Transactional pipeline, two-stage verification, adapters, WAL coordinator, and hash-chained audit log
+- [SECURITY.md](SECURITY.md): Trust boundaries and threat model
+- [docs/LAUNCH_PLAYBOOK.md](docs/LAUNCH_PLAYBOOK.md): Publishing checklist for GitHub, PyPI, MCP registries, communities, and arXiv
+- [benchmarks/v0.3.0/summary_tables.md](benchmarks/v0.3.0/summary_tables.md): Checked-in reproducible 4-baseline benchmark results
+
+## Python API (`from taskscope import ...`)
+
+- 3-line guards: `guard_sqlite(db_path, ...)`, `guard_workspace(root_dir, ...)` -> `TransactionEngine`
+- Engine & policy: `TransactionEngine`, `Manifest`, `ResourcePolicy`, `BlastRadiusLimits`, `TaskScope`, `ResourceScope`, `ScopeTemplate`, `DeltaInvariant`, `allowed_transitions_invariant`, `field_range_invariant`
+- Adapters: `SqliteAdapter`, `FilesystemAdapter`, `ExternalActionAdapter`, `SqliteOutboxDispatcher`
+- Tokens & receipts: `TokenService`, `JsonlReceiptStore`, `ChainVerificationResult`, `format_dry_run_preview`
+- Agent loops & MCP: `SafeToolRunner`, `ApprovalDecision`, `TurnExecutionResult`, `McpSafeBridge`, `McpToolSpec`, `tool_specs_from_manifest`
+- Serialization: `manifest_from_dict`, `manifest_to_dict`, `proposal_from_dict`, `proposal_to_dict`, `scope_from_dict`, `scope_to_dict`
+
+## CLI Commands (`taskscope <cmd>`)
+
+- `init --db DB --fs-root DIR --out manifest.json [--mcp-config-out mcp.json] [--manifest-id ID]`: Introspect SQLite/workspace read-only into safe-by-default `manifest.json` (`fill_blank_only`, `max_deletes=0`, auto-detected PKs) and print/write `uvx taskscope mcp-serve` config.
+- `mcp-serve --manifest FILE [--tools FILE] [--db DB] [--fs-root DIR] [--receipt-log LOG] [--mode preview_then_token|auto_reversible]`: Run JSON-RPC 2.0 MCP server over stdio. `--tools` is optional (auto-generated from manifest).
+- `dry-run --manifest FILE --proposal FILE [--scope FILE] [--db DB] [--fs-root DIR] [--mint-token] [--secret-hex HEX] [--format preview|json]`
+- `commit --manifest FILE --proposal FILE --token FILE --receipt-log LOG [--scope FILE] [--db DB] [--fs-root DIR] [--secret-hex HEX]`
+- `rollback --manifest FILE --receipt-log LOG --receipt-id ID [--db DB] [--fs-root DIR]`
+- `recover --manifest FILE --receipt-log LOG [--db DB] [--fs-root DIR]`
+- `verify-log --receipt-log LOG`
+- `replay --manifest FILE --trace FILE [--scope FILE] [--db DB] [--fs-root DIR] [--receipt-log LOG] [--commit] [--format summary|json]`
+- `bench [--suite sqlite|fs|cross|all] [--seed 42] [--fuzz-cases 400] [--multiturn] [--scale-profile] [--export-paper-dir DIR] [--output FILE] [--format markdown|json]`
+
+## MCP JSON-RPC 2.0 Protocol
+
+- Protocol version: `2024-11-05` (`serverInfo`: `{"name": "taskscope", "version": "0.4.0"}`)
+- Notifications (omitting `"id"`, including `notifications/initialized` and `notifications/cancelled`): handled silently (no response line on stdio).
+- `ping`: returns `{}`.
+- `tools/list`: exposes manifest-derived (or `--tools`) resource tools plus `taskscope_commit` and `taskscope_rollback`.
+- `tools/call`: supports single tool calls, `taskscope_batch` (`calls: [...]`), `taskscope_commit`, and `taskscope_rollback`.
+- Direct RPC methods: `taskscope/dry_run`, `taskscope/commit`, `taskscope/rollback`, `taskscope/recover`.
+
+## Benchmark Snapshot (`benchmarks/v0.3.0/`, `suite=all, seed=42, total_cases=421`)
+
+- `state_delta`: 0/368 escaped faults (0.0%), 0/53 false refusals (0.0%), 53/53 rollback drift protected, p50 = 7.909 ms, p95 = 36.813 ms, Peak RAM = 185.7 KiB
+- `coarse_snapshot`: 315/368 escaped faults (85.6%), 0/53 rollback drift protected, p50 = 5.49 ms
+- `argument_only`: 303/368 escaped faults (82.34%), 0/53 rollback drift protected, p50 = 4.061 ms
+- `unprotected`: 368/368 escaped faults (100.0%), 0/53 rollback drift protected, p50 = 4.813 ms
+- Multi-turn (`sessions=5`): `state_delta` 5/5 (100.0%, p50 = 13.78 ms) vs 0/5 for all three other baselines.

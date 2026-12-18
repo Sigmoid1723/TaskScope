@@ -1,0 +1,52 @@
+{
+  "version": "0.1",
+  "manifest_id": "example_workspace",
+  "limits": {
+    "max_steps": 10,
+    "max_entities": 10,
+    "max_deletes": 0,
+    "max_bytes_delta": 65536
+  },
+  "resources": {
+    "tasks": {
+      "adapter": "sqlite",
+      "target": "tasks",
+      "access": "writable",
+      "allowed_ops": ["insert", "update"],
+      "primary_key": ["id"],
+      "writable_fields": ["title", "status", "assignee", "notes"],
+      "read_only_fields": [],
+      "overwrite_policy": "fill_blank_only",
+      "field_overwrite_policies": {
+        "status": "allow_overwrite"
+      }
+    },
+    "app_config": {
+      "adapter": "fs",
+      "target": "config/app.yaml",
+      "access": "writable",
+      "allowed_ops": ["patch_yaml"],
+      "writable_fields": ["env", "owner", "logging.level"],
+      "read_only_fields": ["version", "logging.secret"],
+      "overwrite_policy": "fill_blank_only",
+      "field_overwrite_policies": {
+        "logging.level": "allow_overwrite"
+      }
+    },
+    "notes": {
+      "adapter": "fs",
+      "target": "notes/**",
+      "access": "writable",
+      "allowed_ops": ["write_file"],
+      "overwrite_policy": "fill_blank_only"
+    },
+    "external_email": {
+      "adapter": "external",
+      "target": "send_email",
+      "access": "writable",
+      "allowed_ops": ["exec_external"],
+      "reversibility": "irreversible",
+      "irreversible_gate": "block"
+    }
+  }
+}

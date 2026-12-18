@@ -1,0 +1,48 @@
+[
+  {
+    "name": "update_task",
+    "description": "Update task fields in SQLite tasks table",
+    "adapter": "sqlite",
+    "resource": "tasks",
+    "op": "update",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "values": {"type": "object"},
+        "where": {"type": "object"}
+      },
+      "required": ["values", "where"]
+    }
+  },
+  {
+    "name": "patch_app_config",
+    "description": "Patch keys in config/app.yaml",
+    "adapter": "fs",
+    "resource": "app_config",
+    "op": "patch_yaml",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string"},
+        "updates": {"type": "object"},
+        "deletes": {"type": "array", "items": {"type": "string"}}
+      },
+      "required": ["path"]
+    }
+  },
+  {
+    "name": "write_note",
+    "description": "Write a note file under notes/",
+    "adapter": "fs",
+    "resource": "notes",
+    "op": "write_file",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "path": {"type": "string"},
+        "content": {"type": "string"}
+      },
+      "required": ["path", "content"]
+    }
+  }
+]
