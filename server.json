@@ -1,11 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.your-github-username/taskscope",
+  "name": "io.github.Sigmoid1723/taskscope",
   "title": "TaskScope",
   "description": "Zero-dependency state-aware transactional safety layer for AI agents guarding SQLite, local JSON/YAML/text files, and gated external actions with dry-run deltas, HMAC approval tokens, TOCTOU commits, and drift-checked rollbacks.",
   "version": "0.4.0",
   "repository": {
-    "url": "https://github.com/your-github-username/TaskScope",
+    "url": "https://github.com/Sigmoid1723/TaskScope",
     "source": "github"
   },
   "packages": [
