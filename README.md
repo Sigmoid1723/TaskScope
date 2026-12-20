@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Sigmoid1723/TaskScope/actions/workflows/ci.yml/badge.svg)](https://github.com/Sigmoid1723/TaskScope/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/taskscope)](https://pypi.org/project/taskscope/)
-[![Glama MCP](https://img.shields.io/badge/Glama-MCP%20Server-blueviolet)](https://glama.ai/mcp/servers/Sigmoid1723/TaskScope)
+[![TaskScope MCP server](https://glama.ai/mcp/servers/Sigmoid1723/TaskScope/badges/score.svg)](https://glama.ai/mcp/servers/Sigmoid1723/TaskScope)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
